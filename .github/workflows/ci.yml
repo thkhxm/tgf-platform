@@ -24,11 +24,11 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: "1.26.4"
+          go-version: "1.27.4"
 
       - name: Check core declarations and isolated source consumer
         shell: pwsh
-        run: ./.github/scripts/verify-module-graph.ps1 -ExpectedCoreVersion v0.1.1
+        run: ./.github/scripts/verify-module-graph.ps1 -ExpectedCoreVersion v0.1.2
 
   modules:
     name: ${{ matrix.module }}
@@ -59,7 +59,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: "1.26.4"
+          go-version: "1.27.4"
           cache: true
           cache-dependency-path: "**/go.sum"
 

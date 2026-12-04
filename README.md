@@ -63,11 +63,9 @@ monorepo 多 module 的 tag 必须带 module 子目录前缀（Go module 规范�
 | tiktok | `tiktok/v0.1.0` |
 | wechat | `wechat/v0.1.0` |
 
-- 当前公开基线是 14 个 module 各自的 `<module>/v0.1.0` tag。当前源码正在准备下一补丁：
-  13 个平台 module 的 `go.mod` 统一声明
-  `github.com/thkhxm/tgf-platform/core v0.1.1`，并继续依赖
-  `github.com/thkhxm/tgf/v2 v2.1.0`。这只是**待发布依赖图**；合并或本地 CI 通过都不等于
-  `core/v0.1.1` 或任何平台下一补丁 tag 已经推送、可从公网解析。
+- Go 1.27 对应 14 个 module 各自的 `<module>/v0.1.2` tag。13 个平台 module 的 `go.mod`
+  统一声明 `github.com/thkhxm/tgf-platform/core v0.1.2`，框架 API 基线为
+  `github.com/thkhxm/tgf/v2 v2.1.0`。
 - 13 个平台 `go.mod` 还各自保留
   `replace github.com/thkhxm/tgf-platform/core => ../core`，供脱离 workspace、以该平台
   module 作为 main module 时联调 sibling core。它是 **module-local replace**，不是一个
@@ -96,7 +94,7 @@ monorepo 多 module 的 tag 必须带 module 子目录前缀（Go module 规范�
 加入依赖：
 
 ```bash
-go get github.com/thkhxm/tgf-platform/wechat@v0.1.0
+go get github.com/thkhxm/tgf-platform/wechat@v0.1.2
 # 主动跟随该 module 最新已发布 tag 时才使用：
 go get github.com/thkhxm/tgf-platform/wechat@latest
 ```
@@ -225,9 +223,9 @@ go vet ./...
 go test ./...
 ```
 
-每个 `go.mod` 均声明 Go 1.26.0。当前联合开发 checkout 从任意子 module 执行
+每个 `go.mod` 均声明 Go 1.27.0。当前联合开发 checkout 从任意子 module 执行
 `go env GOWORK` 应指向父级 `<workspace>/go.work`（该文件声明
-`toolchain go1.26.4`）；独立消费者则以自身 module/workspace 与工具链为准。
+`toolchain go1.27.4`）；独立消费者则以自身 module/workspace 与工具链为准。
 
 发布图门禁可从仓库根运行：
 

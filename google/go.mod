@@ -1,9 +1,9 @@
 module github.com/thkhxm/tgf-platform/google
 
-go 1.26.0
+go 1.27.0
 
 require (
-	github.com/thkhxm/tgf-platform/core v0.1.1
+	github.com/thkhxm/tgf-platform/core v0.1.2
 	github.com/thkhxm/tgf/v2 v2.1.0
 )
 

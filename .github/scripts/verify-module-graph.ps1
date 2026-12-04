@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidatePattern('^v[0-9]+\.[0-9]+\.[0-9]+$')]
-    [string]$ExpectedCoreVersion = 'v0.1.1'
+    [string]$ExpectedCoreVersion = 'v0.1.2'
 )
 
 Set-StrictMode -Version Latest
@@ -115,7 +115,7 @@ try {
     $goModLines = @(
         'module example.com/tgf-platform-source-consumer',
         '',
-        'go 1.26.0',
+        'go 1.27.0',
         '',
         'require ('
     )
